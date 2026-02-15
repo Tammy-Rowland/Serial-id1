@@ -1,0 +1,253 @@
+Upon reviewing your HTML code, I've identified several areas that require correction to enhance functionality, maintainability, and accessibility. Below is the revised version of your HTML code with explanations for each modification:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Official Hookup • Date Ratings</title>
+    <!-- Importing the 'Inter' font from Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        /* Body Styling */
+        body {
+            background: linear-gradient(145deg, #1b1037 0%, #241b4e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 2rem 1.2rem;
+        }
+        /* Container Styling */
+        .hookup-container {
+            max-width: 1200px;
+            width: 100%;
+        }
+        /* Header Title Styling */
+        .header-title {
+            color: white;
+            font-size: 2.4rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            text-shadow: 0 4px 10px rgba(236, 72, 153, 0.4);
+            margin-bottom: 0.2rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .header-title i {
+            color: #f0f;
+            background: #ffffff20;
+            padding: 10px;
+            border-radius: 60%;
+        }
+        /* Subheading Styling */
+        .subhead {
+            color: #cbd5e1;
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+            border-left: 4px solid #ec4899;
+            padding-left: 1.2rem;
+            background: rgba(0,0,0,0.2);
+            border-radius: 0 40px 40px 0;
+            width: fit-content;
+            padding: 0.6rem 1.5rem 0.6rem 1.2rem;
+            backdrop-filter: blur(4px);
+        }
+        /* Grid Layout */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        /* Profile Card Styling */
+        .profile-card {
+            background: rgba(30, 24, 48, 0.9);
+            backdrop-filter: blur(8px);
+            border: 1px solid #ec489930;
+            border-radius: 36px;
+            padding: 1.8rem 1.4rem 1.6rem;
+            box-shadow: 0 30px 40px -15px #00000080, 0 0 0 1px #ffb6c120 inset;
+            transition: 0.2s ease-in-out;
+            color: #f1e9ff;
+            display: flex;
+            flex-direction: column;
+        }
+        .profile-card:hover {
+            transform: scale(1.01) translateY(-6px);
+            border-color: #f472b6;
+            box-shadow: 0 35px 45px -12px #f0f, 0 0 0 2px #f9a8d4 inset;
+        }
+        /* Ad Badge Styling */
+        .ad-badge {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.7rem;
+            border-bottom: 1px dashed #ec4899;
+            padding-bottom: 0.9rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+        .ad-id {
+            background: #2d1f44;
+            padding: 0.25rem 1rem;
+            border-radius: 30px;
+            color: #f9a8d4;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            border: 1px solid #ec4899;
+        }
+        .ad-label {
+            background: #ec4899;
+            color: #0f0a1f;
+            font-weight: 800;
+            padding: 0.3rem 1.1rem;
+            border-radius: 40px;
+            font-size: 0.65rem;
+            border: 1px solid white;
+        }
+        /* Name and Gender Styling */
+        .name-gender {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 0.5rem;
+        }
+        .profile-name {
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+            line-height: 1.1;
+        }
+        .gender-tag {
+            background: #312453;
+            padding: 0.2rem 1rem;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid #f0f0d0;
+            color: #ffdfb8;
+            text-transform: uppercase;
+        }
+        .badge-online {
+            background: #0f7240;
+            color: white;
+            font-size: 0.65rem;
+            border-radius: 30px;
+            padding: 0.2rem 1rem;
+            font-weight: 600;
+            margin-left: auto;
+        }
+        /* Rating Row Styling */
+        .rating-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0.8rem 0 0.5rem;
+        }
+        .stars {
+            color: #ffc107;
+            font-size: 1rem;
+            letter-spacing: 2px;
+        }
+        .rating-value {
+            background: #be185d;
+            color: white;
+            font-weight: 800;
+            padding: 0.25rem 1rem;
+            border-radius: 60px;
+            font-size: 0.9rem;
+        }
+        /* Hookup Review Styling */
+        .hookup-review {
+            background: #1b1130;
+            border-radius: 24px;
+            padding: 1.2rem 1rem;
+            margin: 1.1rem 0 1.5rem;
+            border-left: 6px solid #ec4899;
+            font-style: italic;
+            border: 1px solid #ec489960;
+            box-shadow: inset 0 0 15px #0000003a;
+            color: #f3ddf2;
+            font-size: 0.96rem;
+        }
+        .hookup-review i {
+            color: #f9a8d4;
+            margin-right: 6px;
+        }
+        /* Meta Location Styling */
+        .meta-location {
+            display: flex;
+            justify-content: space-between;
+            margin-top: auto;
+            border-top: 1px solid #3a2c53;
+            padding-top: 1rem;
+            font-size: 0.85rem;
+            color: #b7a4d4;
+        }
+        .location i {
+            color: #f472b6;
+        }
+        .verified-icon {
+            color: #3bcc9b;
+        }
+        /* Featured Rebecca Styling */
+        .featured-rebecca {
+            background: linear-gradient(145deg, #2d1b45, #1e133b);
+            border: 3px solid #f9c8d9;
+            box-shadow: 0 0 20px #f7a8c3;
+        }
+        .featured-rebecca .profile-name {
+            color: #ffe4f2;
+            text-shadow: 0 0 8px hotpink;
+        }
+        .featured-rebecca .ad-id {
+            background: #a82f64;
+            color: white;
+        }
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            .header-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="hookup-container">
+    <div class="header-title">
+        <i class="fas fa-heart" style="color: #ff99cc;"></i> Official Hookup <span style="font-size: 1.6rem; color: #fbc1d5;">· Rated</span>
+    </div>
+    <div class="subhead">
+        <i class="fas fa-fire" style="color: #ff6b9d; margin-right: 8px;"></i> Real Connections · All Ratings > 3.9 · Ad IDs Shown
+    </div>
+
+    <div class="grid">
+        <!-- Profile Cards -->
+        <!-- Example Profile Card -->
+        <div class="profile-card featured-rebecca">
+            <div class="ad-badge">
+                <span class="ad-label"><i class="fas fa-crown" style="margin-right: 4px;"></i> HOT LIST</span>
+                <span class="ad-id">ad-id: RM-2001</span>
+            </div>
+            <div class="name-gender">
+                <span class="profile-name">Rebecca Moore</span>
+                <span class="gender-tag"><i class="fas fa-venus" style="margin-right: 4px;"></i> Female</span>
+                <span class="badge-online"><i class="fas fa-circle" style="color:#5affa0; font-size: 0.5rem;"></i> Online Now</span>
+            </div>
+            <div class="rating-row">
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <span class="rating-value">5.0</span>
+                <span style="color: #ada1ca;">(234 Hookups)</span>
+            
